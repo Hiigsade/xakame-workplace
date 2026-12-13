@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5c518">
+  <title>Xakame — Founder Workspace</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --yellow: #f5c518;
+      --yellow-light: #fff6ce;
+      --ink: #171713;
+      --muted: #6b6a62;
+      --line: #e9e6dc;
+      --paper: #fff;
+      --canvas: #f7f6f1;
+      --green: #23714b;
+      --red: #a33c30;
+      --shadow: 0 8px 28px rgba(28, 27, 20, .055);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid #9c7b00; outline-offset: 2px;
+    }
+    .layout { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0, 1fr); }
+    aside { background: #171713; color: #fff; padding: 25px 17px; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 9px 23px; border-bottom: 1px solid #ffffff1c; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: var(--yellow); color: var(--ink); font-weight: 850; font-size: 21px; }
+    .brand-name { font-size: 17px; line-height: 1.2; font-weight: 750; }
+    .brand-sub { color: #b7b5ab; font-size: 11px; margin-top: 4px; }
+    nav { display: grid; gap: 5px; padding-top: 19px; }
+    .nav-button { display: flex; align-items: center; gap: 11px; border: 0; border-radius: 9px; padding: 11px 12px; color: #d4d2c9; background: transparent; text-align: left; font-size: 13px; }
+    .nav-button:hover { background: #ffffff0e; color: white; }
+    .nav-button.active { color: var(--yellow); background: #f5c5181c; box-shadow: inset 3px 0 var(--yellow); }
+    .nav-icon { width: 18px; text-align: center; font-size: 16px; }
+    .aside-note { color: #b7b5ab; font-size: 11px; line-height: 1.6; margin: auto 10px 0; padding-top: 25px; }
+    main { min-width: 0; padding: 28px clamp(18px, 4vw, 55px) 50px; max-width: 1450px; width: 100%; margin: 0 auto; }
+    .page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 26px; }
+    .eyebrow { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 7px; }
+    h1 { font-size: clamp(26px, 3vw, 35px); letter-spacing: -.04em; margin: 0; }
+    h2 { font-size: 17px; margin: 0; letter-spacing: -.02em; }
+    h3 { font-size: 15px; margin: 0; }
+    p { line-height: 1.6; }
+    .subheading { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .button { border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; background: var(--paper); color: var(--ink); font-weight: 650; font-size: 13px; }
+    .button:hover { border-color: #c9b251; }
+    .button.primary { background: var(--yellow); border-color: var(--yellow); }
+    .button.primary:hover { background: #e9ba12; }
+    .button.danger { color: var(--red); background: #fff; }
+    .button.small { padding: 7px 10px; font-size: 12px; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat, .panel, .record { background: var(--paper); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); }
+    .stat { padding: 17px 18px; }
+    .stat-label { color: var(--muted); font-size: 12px; }
+    .stat-value { font-size: 31px; font-weight: 740; letter-spacing: -.05em; margin-top: 10px; }
+    .stat-note { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel { padding: 20px; margin-bottom: 16px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .records { display: grid; gap: 12px; }
+    .record { padding: 17px; box-shadow: none; }
+    .record-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .record-title { font-size: 15px; font-weight: 720; margin: 0; }
+    .record-meta { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .record-body { margin: 12px 0 0; color: #44433d; font-size: 13px; white-space: pre-wrap; }
+    .record-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .badge { display: inline-flex; align-items: center; border-radius: 99px; padding: 5px 9px; background: var(--yellow-light); font-size: 11px; font-weight: 650; color: #5c4b00; }
+    .badge.due { background: #fff0e7; color: #8a3c15; }
+    .badge.done { background: #eaf5ec; color: #27613a; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: grid; gap: 6px; align-content: start; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 650; color: #45443d; }
+    .hint { color: var(--muted); font-size: 11px; font-weight: 400; }
+    input, select, textarea { border: 1px solid #dedbd1; border-radius: 8px; background: #fff; color: var(--ink); padding: 10px 11px; width: 100%; }
+    textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+    input::placeholder, textarea::placeholder { color: #9b998f; }
+    .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .notice { font-size: 12px; color: var(--green); min-height: 17px; }
+    .toolbar { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    .search { flex: 1 1 230px; max-width: 360px; }
+    .select-filter { width: auto; min-width: 150px; }
+    .empty { border: 1px dashed #d9d5c9; border-radius: 11px; padding: 26px 18px; color: var(--muted); text-align: center; background: #ffffff80; }
+    .empty strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
+    .quote { padding: 12px 14px; margin: 12px 0 0; background: #faf8f0; border-left: 3px solid var(--yellow); font-size: 13px; color: #49473d; }
+    .info-list { display: grid; gap: 9px; }
+    .info-row { display: flex; gap: 9px; font-size: 12px; line-height: 1.5; }
+    .info-row strong { min-width: 135px; color: #45443d; }
+    .resource-actions { display: flex; gap: 8px; margin-top: 13px; flex-wrap: wrap; }
+    .callout { padding: 13px 15px; background: #fbf6df; border: 1px solid #efe2a9; border-radius: 10px; color: #584a13; font-size: 12px; line-height: 1.6; }
+    .hidden { display: none !important; }
+    details { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 13px; }
+    summary { cursor: pointer; font-size: 12px; font-weight: 650; }
+    .file-label { display: inline-flex; }
+    #restoreInput { display: none; }
+    @media (max-width: 950px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { padding: 14px 16px; }
+      .brand { padding: 2px 4px 13px; }
+      nav { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 12px; }
+      .nav-button { justify-content: center; padding: 10px 7px; font-size: 11px; }
+      .nav-icon { display: none; }
+      .aside-note { display: none; }
+      main { padding-top: 23px; }
+    }
+    @media (max-width: 650px) {
+      nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-button { justify-content: flex-start; }
+      .nav-icon { display: inline; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat { padding: 14px; }
+      .stat-value { font-size: 27px; }
+      .two-col, .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .page-head { align-items: flex-start; flex-direction: column; }
+      .record-top { flex-direction: column; }
+      .info-row { display: block; }
+      .info-row strong { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">X</div>
+        <div><div class="brand-name">Xakame</div><div class="brand-sub">Founder workspace</div></div>
+      </div>
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="aside-note">A private space to listen, build relationships, and document the journey of helping Somalis reclaim time and energy.</div>
+    </aside>
+    <main>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Xakame · Founder workspace</p>
+          <h1 id="pageTitle"></h1>
+          <p class="subheading" id="pageSubtitle"></p>
+        </div>
+        <button class="button primary" id="headerAction" type="button"></button>
+      </header>
+      <div id="app"></div>
+    </main>
+  </div>
+  <script>
+    'use strict';
+    const STORAGE_KEY = 'xakame-founder-workspace-v2';
+    const LEGACY_KEY = 'hakamin-launch-dashboard-v1';
+    const PAGES = [
+      { id: 'overview', title: 'Overview', subtitle: 'A clear view of the people, conversations, and progress behind Xakame.', icon: '⌂' },
+      { id: 'interviews', title: 'Interviews', subtitle: 'Listen to people’s experiences and capture what might help.', icon: '◷' },
+      { id: 'people', title: 'Launch connections', subtitle: 'Keep track of people who can help Xakame reach the right communities.', icon: '♧' },
+      { id: 'journal', title: 'Journey journal', subtitle: 'Document the founder journey: small wins, hard moments, and what you learn.', icon: '✎' }
+    ];
+    const emptyData = () => ({ interviews: [], people: [], journal: [] });
+    let data = loadData();
+    let page = 'overview';
+    let editing = { interviews: null, people: null, journal: null };
+    let filters = { interviews: '', people: '' };
+    const nav = document.getElementById('navigation');
+    const app = document.getElementById('app');
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        if (!raw) return emptyData();
+        const saved = JSON.parse(raw);
+        const converted = {
+          interviews: (Array.isArray(saved.interviews) ? saved.interviews : [])
+            .filter(item => !(item.id === 'i1' && item.participantName === 'Anonymous student, 19') && !(item.id === 'i2' && item.participantName === 'Anonymous entrepreneur'))
+            .map(item => ({
+              ...item,
+              name: item.name || item.participantName || '',
+              role: item.role || item.group || '',
+              socialUse: item.socialUse || item.dailyPhoneUsage || '',
+              peakTime: item.peakTime || item.triggers || '',
+              problem: item.problem || item.problems || '',
+              help: item.help || '',
+              xakameHelp: item.xakameHelp || item.desiredFeatures || '',
+              ownWords: item.ownWords || item.participantWords || '',
+              tags: item.tags || '',
+              interviewDate: item.interviewDate || item.dateAdded || ''
+            })),
+          people: (Array.isArray(saved.people) ? saved.people : (Array.isArray(saved.contacts) ? saved.contacts : []))
+            .filter(item => !(item.id === 'c1' && item.fullName === 'Amina Noor') && !(item.id === 'c2' && item.fullName === 'Mohamed Ali'))
+            .map(item => ({
+              ...item,
+              name: item.name || item.fullName || '',
+              role: item.role || item.jobTitle || '',
+              phone: item.phone || '',
+              email: item.email || '',
+              help: item.help || '',
+              followUpDate: item.followUpDate || item.nextFollowUpDate || '',
+              status: item.status || item.contactStatus || 'To contact'
+            })),
+          journal: Array.isArray(saved.journal) ? saved.journal : []
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(converted));
+        return converted;
+      } catch (error) {
+        console.error('Unable to load saved Xakame workspace data.', error);
+        return emptyData();
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        return true;
+      } catch (error) {
+        console.error('Unable to save Xakame workspace data.', error);
+        alert('Your browser could not save this change. Export a backup or free up browser storage, then try again.');
+        return false;
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    function todayValue() {
+      const today = new Date();
+      return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDate(value) {
+      if (!value) return 'Date not set';
+      const date = new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime()) ? escapeHTML(value) : date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function setPage(nextPage) {
+      if (!PAGES.some(item => item.id === nextPage)) return;
+      page = nextPage;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      nav.innerHTML = PAGES.map(item => `
+        <button class="nav-button ${page === item.id ? 'active' : ''}" type="button" data-page="${item.id}" ${page === item.id ? 'aria-current="page"' : ''}>
+          <span class="nav-icon" aria-hidden="true">${item.icon}</span><span>${item.title}</span>
+        </button>`).join('');
+      const current = PAGES.find(item => item.id === page);
+      document.getElementById('pageTitle').textContent = current.title;
+      document.getElementById('pageSubtitle').textContent = current.subtitle;
+      const action = document.getElementById('headerAction');
+      const actionInfo = {
+        overview: ['New interview', 'interviews'],
+        interviews: ['Add interview', 'interviews'],
+        people: ['Add person', 'people'],
+        journal: ['Write an entry', 'journal']
+      }[page];
+      action.textContent = actionInfo[0];
+      action.dataset.openForm = actionInfo[1];
+      app.innerHTML = page === 'overview' ? renderOverview() :
+        page === 'interviews' ? renderInterviews() :
+        page === 'people' ? renderPeople() : renderJournal();
+      bindForm();
+    }
+
+    function renderOverview() {
+      const duePeople = data.people.filter(person => person.followUpDate && person.followUpDate <= todayValue());
+      const recentInterviews = [...data.interviews].sort(byDate('interviewDate')).slice(0, 3);
+      const recentPeople = [...data.people].sort(byDate('createdAt')).slice(0, 3);
+      const recentJournal = [...data.journal].sort(byDate('date')).slice(0, 3);
+      return `
+        <section class="cards" aria-label="Workspace summary">
+          ${stat('Interviews', data.interviews.length, 'Conversations recorded')}
+          ${stat('Launch connections', data.people.length, 'People in your network')}
+          ${stat('Follow-ups due', duePeople.length, 'Based on the dates you set')}
+          ${stat('Journal entries', data.journal.length, 'Notes from your journey')}
+        </section>
+        <div class="callout" style="margin-bottom:18px">Keep participant notes respectful and minimal. You can use an anonymous identifier instead of a real name; avoid collecting sensitive details that are not needed.</div>
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head"><h2>Follow up</h2><button class="button small" data-page="people" type="button">Open connections</button></div>
+            ${duePeople.length ? `<div class="records">${duePeople.map(person => `
+              <article class="record">
+                <div class="record-top"><div><h3 class="record-title">${escapeHTML(person.name)}</h3><p class="record-meta">${escapeHTML(person.role || person.organization || 'Launch connection')}</p></div><span class="badge due">${person.followUpDate < todayValue() ? 'Overdue' : 'Due today'} · ${formatDate(person.followUpDate)}</span></div>
+              </article>`).join('')}</div>` : emptyState('No follow-ups due', 'Add a follow-up date to a launch connection and it will appear here.')}
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Recent interviews</h2><button class="button small" data-page="interviews" type="button">All interviews</button></div>
+            ${recentInterviews.length ? `<div class="records">${recentInterviews.map(interview => `
+              <article class="record"><h3 class="record-title">${escapeHTML(interview.name || 'Anonymous participant')}</h3><p class="record-meta">${escapeHTML(interview.role || 'Role not recorded')} · ${formatDate(interview.interviewDate)}</p>
+                ${interview.problem ? `<p class="record-body">${escapeHTML(shortText(interview.problem))}</p>` : ''}
+              </article>`).join('')}</div>` : emptyState('No interviews yet', 'Start with one conversation. You do not need a perfect script.')}
+          </section>
+        </div>
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head"><h2>Launch connections</h2><button class="button small" data-page="people" type="button">View people</button></div>
+            ${recentPeople.length ? `<div class="records">${recentPeople.map(person => `<article class="record"><h3 class="record-title">${escapeHTML(person.name)}</h3><p class="record-meta">${escapeHTML([person.role, person.organization].filter(Boolean).join(' · ') || 'Role not recorded')}</p></article>`).join('')}</div>` : emptyState('Your network starts here', 'Save the name of someone who could help Xakame reach people.')}
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Journey notes</h2><button class="button small" data-page="journal" type="button">Open journal</button></div>
+            ${recentJournal.length ? `<div class="records">${recentJournal.map(entry => `<article class="record"><h3 class="record-title">${escapeHTML(entry.title || 'Journal entry')}</h3><p class="record-meta">${formatDate(entry.date)}</p>${entry.learning ? `<p class="record-body">${escapeHTML(shortText(entry.learning))}</p>` : ''}</article>`).join('')}</div>` : emptyState('Make space to reflect', 'Capture a milestone, a challenge, or what you learned today.')}
+          </section>
+        </div>
+        <details><summary>Backup and restore your workspace</summary><div class="resource-actions"><button class="button small" data-action="export" type="button">Download backup</button><label class="button small file-label" for="restoreInput">Restore backup</label><input id="restoreInput" type="file" accept="application/json,.json"></div><p class="record-meta">Records are stored in this browser on this device. Download backups regularly if you need to keep or move your data.</p></details>`;
+    }
+
+    function stat(title, count, note) {
+      return `<article class="stat"><div class="stat-label">${escapeHTML(title)}</div><div class="stat-value">${count}</div><div class="stat-note">${escapeHTML(note)}</div></article>`;
+    }
+
+    function renderInterviews() {
+      const matches = data.interviews.filter(item => [item.name, item.role, item.platforms, item.problem, item.tags, item.ownWords].join(' ').toLowerCase().includes(filters.interviews.toLowerCase()));
+      return `
+        <section class="panel" id="editorPanel">
+          <div class="panel-head"><h2>${editing.interviews ? 'Edit interview' : 'Record an interview'}</h2></div>
+          <form id="interviewForm" data-form="interviews">
+            <input type="hidden" name="id" value="${escapeHTML(editing.interviews || '')}">
+            <div class="form-grid">
+              <div class="field"><label for="participantName">Name or anonymous ID</label><input id="participantName" name="name" autocomplete="off" placeholder="e.g. Participant 01"></div>
+              <div class="field"><label for="participantRole">Role or participant group</label><input id="participantRole" name="role" placeholder="Student, parent, worker, creator…"></div>
+              <div class="field"><label for="socialUse">How much time do they spend on social media?</label><input id="socialUse" name="socialUse" placeholder="Their estimate, e.g. about 4 hours daily"></div>
+              <div class="field"><label for="peakTime">When do they use it most?</label><input id="peakTime" name="peakTime" placeholder="Before bed, during breaks…"></div>
+              <div class="field"><label for="platforms">Platforms they use <span class="hint">(optional)</span></label><input id="platforms" name="platforms" placeholder="Instagram, TikTok, Facebook…"></div>
+              <div class="field"><label for="interviewDate">Interview date</label><input id="interviewDate" name="interviewDate" type="date" required value="${todayValue()}"></div>
+              <div class="field full"><label for="problem">What problem do they experience?</label><textarea id="problem" name="problem" placeholder="Use their own account; separate what they said from your interpretation."></textarea></div>
+              <div class="field full"><label for="help">What do they think could help?</label><textarea id="help" name="help" placeholder="Ideas or changes they said might help them."></textarea></div>
+              <div class="field full"><label for="xakameHelp">How would they like Xakame to help?</label><textarea id="xakameHelp" name="xakameHelp" placeholder="What kind of support, experience, or features would feel useful to them?"></textarea></div>
+              <div class="field"><label for="tags">Themes or tags <span class="hint">(optional, your own labels)</span></label><input id="tags" name="tags" placeholder="sleep, focus, habit"></div>
+              <div class="field"><label for="ownWords">Participant’s own words <span class="hint">(optional, anonymized)</span></label><input id="ownWords" name="ownWords" placeholder="Short quote without identifying details"></div>
+              <div class="field full"><label for="interviewNotes">Your notes <span class="hint">(optional)</span></label><textarea id="interviewNotes" name="notes"></textarea></div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Save interview</button><button class="button" type="button" data-cancel="interviews">Cancel</button><span class="notice" id="interviewNotice" role="status"></span></div>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Interview records <span class="badge">${matches.length}</span></h2>
+            <div class="toolbar"><input class="search" type="search" data-search="interviews" aria-label="Search interviews" placeholder="Search interviews" value="${escapeHTML(filters.interviews)}"></div>
+          </div>
+          ${matches.length ? `<div class="records">${matches.map(renderInterviewCard).join('')}</div>` : emptyState(data.interviews.length ? 'No interviews match' : 'No interviews recorded yet', data.interviews.length ? 'Try another search.' : 'Add a conversation above. A participant can be anonymous.')}
+        </section>`;
+    }
+
+    function renderInterviewCard(item) {
+      return `<article class="record">
+        <div class="record-top"><div><h3 class="record-title">${escapeHTML(item.name || 'Anonymous participant')}</h3><p class="record-meta">${escapeHTML(item.role || 'Role not recorded')} · ${formatDate(item.interviewDate)}</p></div><div class="record-actions"><button class="button small" type="button" data-edit="interviews" data-id="${escapeHTML(item.id)}">Edit</button><button class="button small danger" type="button" data-delete="interviews" data-id="${escapeHTML(item.id)}">Delete</button></div></div>
+        <div class="info-list" style="margin-top:13px">
+          ${info('Social media time', item.socialUse)}${info('Most-used time', item.peakTime)}${info('Platforms', item.platforms)}${info('Problem they described', item.problem)}${info('What could help', item.help)}${info('How they want Xakame to help', item.xakameHelp)}${info('Your themes/tags', item.tags)}${info('Your notes', item.notes)}
+        </div>${item.ownWords ? `<blockquote class="quote">“${escapeHTML(item.ownWords)}”</blockquote>` : ''}
+      </article>`;
+    }
+
+    function renderPeople() {
+      const query = filters.people.toLowerCase();
+      const matches = data.people.filter(item => [item.name, item.role, item.organization, item.phone, item.email, item.help, item.notes].join(' ').toLowerCase().includes(query));
+      return `
+        <div class="callout" style="margin-bottom:16px">Track people you plan to approach or have spoken with. Xakame will not send messages; use the call or email links to contact them yourself.</div>
+        <section class="panel" id="editorPanel">
+          <div class="panel-head"><h2>${editing.people ? 'Edit launch connection' : 'Add someone who can help'}</h2></div>
+          <form id="peopleForm" data-form="people">
+            <input type="hidden" name="id" value="${escapeHTML(editing.people || '')}">
+            <div class="form-grid">
+              <div class="field"><label for="personName">Name</label><input id="personName" name="name" required placeholder="Full name"></div>
+              <div class="field"><label for="personRole">Role or profession</label><input id="personRole" name="role" placeholder="Journalist, social worker…"></div>
+              <div class="field"><label for="personOrg">Organization <span class="hint">(optional)</span></label><input id="personOrg" name="organization"></div>
+              <div class="field"><label for="personPhone">Phone number <span class="hint">(optional)</span></label><input id="personPhone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="personEmail">Email <span class="hint">(optional)</span></label><input id="personEmail" name="email" type="email" autocomplete="email"></div>
+              <div class="field"><label for="personStatus">Relationship status</label><select id="personStatus" name="status"><option>To contact</option><option>Contacted</option><option>Replied</option><option>Meeting planned</option><option>Working together</option></select></div>
+              <div class="field"><label for="personFollowup">Next follow-up <span class="hint">(optional)</span></label><input id="personFollowup" name="followUpDate" type="date"></div>
+              <div class="field full"><label for="personHelp">How could they help Xakame?</label><textarea id="personHelp" name="help" placeholder="Their audience, experience, community, advice, or other support."></textarea></div>
+              <div class="field full"><label for="personNotes">Notes and next step <span class="hint">(optional)</span></label><textarea id="personNotes" name="notes" placeholder="Where you met, what to discuss, or how to follow up."></textarea></div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Save person</button><button class="button" type="button" data-cancel="people">Cancel</button><span class="notice" id="peopleNotice" role="status"></span></div>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Launch connections <span class="badge">${matches.length}</span></h2><input class="search" type="search" data-search="people" aria-label="Search launch connections" placeholder="Search by name, role, or notes" value="${escapeHTML(filters.people)}"></div>
+          ${matches.length ? `<div class="records">${matches.map(renderPersonCard).join('')}</div>` : emptyState(data.people.length ? 'No people match' : 'No launch connections yet', data.people.length ? 'Try another search.' : 'Start with one person who could help Xakame reach people.')}
+        </section>`;
+    }
+
+    function renderPersonCard(item) {
+      const contactLinks = [
+        item.phone ? `<a class="button small" href="tel:${escapeHTML(item.phone)}">Call ${escapeHTML(item.phone)}</a>` : '',
+        item.email ? `<a class="button small" href="mailto:${escapeHTML(item.email)}">Email ${escapeHTML(item.email)}</a>` : ''
+      ].filter(Boolean).join('');
+      const followup = item.followUpDate ? `<span class="badge ${item.followUpDate <= todayValue() ? 'due' : ''}">${item.followUpDate < todayValue() ? 'Follow-up overdue' : `Follow-up ${formatDate(item.followUpDate)}`}</span>` : '';
+      return `<article class="record">
+        <div class="record-top"><div><h3 class="record-title">${escapeHTML(item.name)}</h3><p class="record-meta">${escapeHTML([item.role, item.organization].filter(Boolean).join(' · ') || 'Role not recorded')}</p></div><div class="record-actions"><button class="button small" type="button" data-edit="people" data-id="${escapeHTML(item.id)}">Edit</button><button class="button small danger" type="button" data-delete="people" data-id="${escapeHTML(item.id)}">Delete</button></div></div>
+        <div class="status-row" style="display:flex;gap:8px;align-items:center;margin-top:11px"><span class="badge">${escapeHTML(item.status || 'To contact')}</span>${followup}</div>
+        ${item.help ? `<p class="record-body"><strong>How they could help:</strong> ${escapeHTML(item.help)}</p>` : ''}
+        ${item.notes ? `<p class="record-body"><strong>Notes / next step:</strong> ${escapeHTML(item.notes)}</p>` : ''}
+        ${contactLinks ? `<div class="resource-actions">${contactLinks}</div>` : ''}
+      </article>`;
+    }
+
+    function renderJournal() {
+      const sorted = [...data.journal].sort(byDate('date'));
+      return `
+        <section class="panel" id="editorPanel">
+          <div class="panel-head"><h2>${editing.journal ? 'Edit journal entry' : 'Write a journal entry'}</h2></div>
+          <form id="journalForm" data-form="journal">
+            <input type="hidden" name="id" value="${escapeHTML(editing.journal || '')}">
+            <div class="form-grid">
+              <div class="field"><label for="journalTitle">Entry title</label><input id="journalTitle" name="title" required placeholder="A small win, a hard day, a new idea…"></div>
+              <div class="field"><label for="journalDate">Date</label><input id="journalDate" name="date" type="date" required value="${todayValue()}"></div>
+              <div class="field full"><label for="milestone">What happened?</label><textarea id="milestone" name="milestone" placeholder="Record the moment, conversation, or decision."></textarea></div>
+              <div class="field"><label for="challenge">What felt difficult? <span class="hint">(optional)</span></label><textarea id="challenge" name="challenge"></textarea></div>
+              <div class="field"><label for="learning">What did you learn? <span class="hint">(optional)</span></label><textarea id="learning" name="learning"></textarea></div>
+              <div class="field full"><label for="nextStep">What will you do next? <span class="hint">(optional)</span></label><textarea id="nextStep" name="nextStep"></textarea></div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Save entry</button><button class="button" type="button" data-cancel="journal">Cancel</button><span class="notice" id="journalNotice" role="status"></span></div>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Your journey <span class="badge">${sorted.length}</span></h2></div>
+          ${sorted.length ? `<div class="records">${sorted.map(item => `
+            <article class="record">
+              <div class="record-top"><div><h3 class="record-title">${escapeHTML(item.title)}</h3><p class="record-meta">${formatDate(item.date)}</p></div><div class="record-actions"><button class="button small" type="button" data-edit="journal" data-id="${escapeHTML(item.id)}">Edit</button><button class="button small danger" type="button" data-delete="journal" data-id="${escapeHTML(item.id)}">Delete</button></div></div>
+              ${item.milestone ? `<p class="record-body">${escapeHTML(item.milestone)}</p>` : ''}
+              ${item.challenge ? `<div class="info-row" style="margin-top:10px"><strong>Challenge</strong><span>${escapeHTML(item.challenge)}</span></div>` : ''}
+              ${item.learning ? `<div class="info-row" style="margin-top:8px"><strong>Learning</strong><span>${escapeHTML(item.learning)}</span></div>` : ''}
+              ${item.nextStep ? `<div class="info-row" style="margin-top:8px"><strong>Next step</strong><span>${escapeHTML(item.nextStep)}</span></div>` : ''}
+            </article>`).join('')}</div>` : emptyState('Your journey starts with a note', 'Save what you tried, what surprised you, and what you want to do next.')}
+        </section>`;
+    }
+
+    function info(label, value) {
+      if (!value) return '';
+      return `<div class="info-row"><strong>${escapeHTML(label)}</strong><span>${escapeHTML(value)}</span></div>`;
+    }
+
+    function emptyState(title, text) {
+      return `<div class="empty"><strong>${escapeHTML(title)}</strong>${escapeHTML(text)}</div>`;
+    }
+
+    function shortText(text) {
+      const value = String(text || '');
+      return value.length > 150 ? `${value.slice(0, 147)}…` : value;
+    }
+
+    function byDate(field) {
+      return (left, right) => String(right[field] || '').localeCompare(String(left[field] || ''));
+    }
+
+    function makeId() {
+      return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    function bindForm() {
+      const form = document.querySelector('[data-form]');
+      if (!form) return;
+      const type = form.dataset.form;
+      const id = editing[type];
+      const record = id ? data[type].find(item => item.id === id) : null;
+      if (record) {
+        for (const [key, value] of Object.entries(record)) {
+          const field = form.elements.namedItem(key);
+          if (field && field.type !== 'hidden') field.value = value ?? '';
+        }
+      }
+    }
+
+    function handleSubmit(event) {
+      const form = event.target.closest('[data-form]');
+      if (!form) return;
+      event.preventDefault();
+      const type = form.dataset.form;
+      const formData = new FormData(form);
+      const record = Object.fromEntries(formData.entries());
+      const existingId = record.id;
+      record.id = existingId || `${type}-${makeId()}`;
+      if (type === 'interviews') {
+        record.name = record.name.trim() || 'Anonymous participant';
+        record.interviewDate = record.interviewDate || todayValue();
+      }
+      if (type === 'people') record.name = record.name.trim();
+      if (type === 'journal') record.date = record.date || todayValue();
+      record.createdAt = existingId ? (data[type].find(item => item.id === existingId)?.createdAt || record.date || record.interviewDate || todayValue()) : todayValue();
+      const index = data[type].findIndex(item => item.id === record.id);
+      if (index >= 0) data[type][index] = record;
+      else data[type].unshift(record);
+      if (!saveData()) return;
+      editing[type] = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function editItem(type, id) {
+      if (!data[type]) return;
+      editing[type] = id;
+      page = type === 'people' ? 'people' : type === 'journal' ? 'journal' : 'interviews';
+      render();
+      document.getElementById('editorPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function deleteItem(type, id) {
+      if (!data[type] || !confirm('Delete this record? This cannot be undone.')) return;
+      data[type] = data[type].filter(item => item.id !== id);
+      if (!saveData()) return;
+      if (editing[type] === id) editing[type] = null;
+      render();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ app: 'Xakame', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = `xakame-backup-${todayValue()}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function restoreBackup(file) {
+      try {
+        const parsed = JSON.parse(await file.text());
+        const restored = parsed?.data || parsed;
+        if (!restored || !Array.isArray(restored.interviews) || !Array.isArray(restored.people) || !Array.isArray(restored.journal)) {
+          throw new Error('Backup must contain interviews, people, and journal records.');
+        }
+        data = { interviews: restored.interviews, people: restored.people, journal: restored.journal };
+        if (saveData()) render();
+      } catch (error) {
+        console.error('Unable to restore Xakame backup.', error);
+        alert('Could not restore that backup. Choose a valid Xakame JSON backup and try again.');
+      }
+    }
+
+    nav.addEventListener('click', event => {
+      const button = event.target.closest('[data-page]');
+      if (button) setPage(button.dataset.page);
+    });
+    document.getElementById('headerAction').addEventListener('click', event => {
+      const type = event.currentTarget.dataset.openForm;
+      if (type === 'people') editItem('people', '');
+      else if (type === 'journal') editItem('journal', '');
+      else editItem('interviews', '');
+    });
+    app.addEventListener('click', event => {
+      const button = event.target.closest('button, label');
+      if (!button) return;
+      if (button.dataset.page) setPage(button.dataset.page);
+      else if (button.dataset.edit) editItem(button.dataset.edit, button.dataset.id);
+      else if (button.dataset.delete) deleteItem(button.dataset.delete, button.dataset.id);
+      else if (button.dataset.cancel) {
+        editing[button.dataset.cancel] = null;
+        render();
+      } else if (button.dataset.action === 'export') exportBackup();
+    });
+    app.addEventListener('submit', handleSubmit);
+    app.addEventListener('input', event => {
+      const type = event.target.dataset.search;
+      if (!type) return;
+      filters[type] = event.target.value;
+      const selectionStart = event.target.selectionStart;
+      const selectionEnd = event.target.selectionEnd;
+      render();
+      const replacement = document.querySelector(`[data-search="${type}"]`);
+      replacement?.focus();
+      replacement?.setSelectionRange(selectionStart, selectionEnd);
+    });
+    app.addEventListener('change', event => {
+      if (event.target.id === 'restoreInput' && event.target.files?.[0]) restoreBackup(event.target.files[0]);
+    });
+
+    render();
+  </script>
+</body>
+</html>
